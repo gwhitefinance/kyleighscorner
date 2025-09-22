@@ -1,8 +1,9 @@
 export const categorizedNotes = {
   overwhelmed: [
-    "If you're feeling overwhelmed, just take a deep breath. You are strong, capable, and you've got this. I'm always here for you, no matter what.",
-    "Take a small break, my love. Close your eyes for a moment. You're doing amazing, and it's okay to pause.",
-    "I know it feels like a lot right now, but you handle everything with so much grace. You're my superhero.",
+    "Hey baby i love you so much and remember im so proud of you and i get all of the hard work you do can be overwhelming just know that ill always love you and be here to support you any way i can",
+    "Hey my pretty girl you are awesome and you mean more to me then anything i love you so much",
+    "Hey princess hug one of the stuffed animals i gave you and take a deep breath everything will be okay i promise",
+    "Hey gorgeous i want you to know school or work doesnt define you and know matter what i will always love you and we are always and forever hoe"
   ],
   stressed: [
     "Hey, let that stress melt away. Think about us and all the happy moments. I'm sending you a big, virtual hug right now.",
