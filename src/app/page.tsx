@@ -1,23 +1,32 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Heart, Loader2 } from "lucide-react";
+import { Heart, Loader2, BookHeart, Frown, Smile, BrainCircuit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getReassuringNote } from "./actions";
+import { getReassuringNoteForCategory } from "./actions";
 import { useToast } from "@/hooks/use-toast";
+import type { NoteCategory } from "@/lib/notes";
 
 export default function Home() {
   const [note, setNote] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [selectedCategory, setSelectedCategory] = useState<NoteCategory | null>(null);
   const { toast } = useToast();
 
-  const handleGetNote = () => {
-    // Clear previous note before fetching a new one
+  const categories: { name: NoteCategory, icon: React.ElementType }[] = [
+    { name: "overwhelmed", icon: BrainCircuit },
+    { name: "stressed", icon: Frown },
+    { name: "sad", icon: Frown },
+    { name: "missing me", icon: BookHeart },
+  ];
+
+  const handleGetNote = (category: NoteCategory) => {
     setNote(null);
+    setSelectedCategory(category);
     startTransition(async () => {
       try {
-        const result = await getReassuringNote();
+        const result = await getReassuringNoteForCategory({ category });
         setNote(result);
       } catch (error) {
         console.error(error);
@@ -40,21 +49,30 @@ export default function Home() {
           </h1>
         </div>
         <p className="mb-8 text-lg text-muted-foreground md:text-xl">
-          Hey beautiful, whenever you need a little reminder of how amazing you are, just press the button below.
+          Hey beautiful, how are you feeling? Pick one and I'll have a little note for you.
         </p>
         
-        <Button onClick={handleGetNote} disabled={isPending} size="lg" className="min-w-[200px] bg-primary hover:bg-primary/90 text-primary-foreground">
-          {isPending ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Thinking...
-            </>
-          ) : (
-            "A little note for you"
-          )}
-        </Button>
+        <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {categories.map(({ name, icon: Icon }) => (
+            <Button
+              key={name}
+              onClick={() => handleGetNote(name)}
+              disabled={isPending}
+              variant="outline"
+              className="flex flex-col h-24 w-24 capitalize"
+            >
+              <Icon className="h-8 w-8 mb-2" />
+              {name}
+            </Button>
+          ))}
+        </div>
 
         <div className="mt-8 h-48 w-full">
+          {isPending && selectedCategory && (
+             <div className="flex justify-center items-center h-full">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+             </div>
+          )}
           {note && !isPending && (
             <Card className="animate-in fade-in-50 duration-700">
               <CardContent className="p-6">
