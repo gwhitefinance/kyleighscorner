@@ -11,9 +11,9 @@ export const categorizedNotes = {
     "Hey baby let that stress melt away and know that i love you no matter what and think ab how happy we are together"
   ],
   sad: [
-    "I'm so sorry you're feeling sad, my love. Please know that my heart is with you. I wish I could be there to hold you tight.",
-    "It's okay to be sad sometimes. Let your feelings out. I'm here to listen, to comfort you, and to remind you how much you are loved.",
-    "Even on your saddest days, you are the light of my life. Thinking of you always and hoping you feel better soon.",
+    "Hey baby dont be sad i love you so much and i want you to think ab happy memories think ab the time we first kissed in that coke alley LMAO and the nights we just look eachother in the eyes full of love and when we hug and kiss and talk and how every day with you is the best day of my life good or bad bc im with you.",
+    "Hey my beautiful lady dont be sad your a bad bitch no need to cry know who you are and you got this!",
+    "Hey sweetheart im so sorry your sad and i hope its not my fault but i want you to know if i did something im an idiot and i will fix it i will never leave you i love you more then anything in this world"
   ],
   "missing me": [
     "I'm missing you like crazy too. Counting every second until I can see your beautiful face again.",
