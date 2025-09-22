@@ -6,9 +6,9 @@ export const categorizedNotes = {
     "Hey gorgeous i want you to know school or work doesnt define you and know matter what i will always love you and we are always and forever hoe"
   ],
   stressed: [
-    "Hey, let that stress melt away. Think about us and all the happy moments. I'm sending you a big, virtual hug right now.",
-    "Don't let stress win! Remember how strong you are. You can get through anything. I believe in you completely.",
-    "You are more than your stress. You are a brilliant, wonderful person. Let's do something fun later to forget all about it.",
+    "Its okay to be stressed my love life is stressful and i promise when i see you again i will make all that stress melt away",
+    "I understand why your stressed and its probably my fault or schools those are the main culprits LMAO but just know one day we will be together chillin in our living room maybe drinking a glass of wine and talking about everything we did and went through together to be able to spend the rest of our life together",
+    "Hey baby let that stress melt away and know that i love you no matter what and think ab how happy we are together"
   ],
   sad: [
     "I'm so sorry you're feeling sad, my love. Please know that my heart is with you. I wish I could be there to hold you tight.",
