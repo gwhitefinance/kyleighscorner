@@ -69,7 +69,7 @@ export default function Home() {
   const isLoading = isPending || isReasonPending;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 text-center">
+    <div className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center bg-background p-4 text-center">
       <main className="flex w-full max-w-2xl flex-col items-center">
         <Countdown date={nextVisitDate} />
         <div className="mb-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
