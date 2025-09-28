@@ -21,11 +21,11 @@ export default function Home() {
 
   const nextVisitDate = "2024-12-25T00:00:00";
 
-  const categories: { name: NoteCategory, icon: React.ElementType }[] = [
-    { name: "overwhelmed", icon: BrainCircuit },
-    { name: "stressed", icon: Frown },
-    { name: "sad", icon: Frown },
-    { name: "missing me", icon: BookHeart },
+  const categories: { name: NoteCategory, icon: React.ElementType, label: string }[] = [
+    { name: "overwhelmed", icon: BrainCircuit, label: "Overwhelmed" },
+    { name: "stressed", icon: Frown, label: "Stressed" },
+    { name: "sad", icon: Frown, label: "Sad" },
+    { name: "missing me", icon: BookHeart, label: "Missing Me" },
   ];
 
   const handleGetNote = (category: NoteCategory) => {
@@ -82,17 +82,17 @@ export default function Home() {
           Open a letter for how you're feeling...
         </p>
         
-        <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {categories.map(({ name, icon: Icon }) => (
+        <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+          {categories.map(({ name, icon: Icon, label }) => (
             <Button
               key={name}
               onClick={() => handleGetNote(name)}
               disabled={isLoading}
               variant="outline"
-              className="flex flex-col h-24 w-24 capitalize"
+              className="flex h-28 w-28 flex-col items-center justify-center p-2 text-center"
             >
-              <Icon className="h-8 w-8 mb-2" />
-              {`Open when you're ${name}`}
+              <Icon className="mb-2 h-8 w-8" />
+              <span className="whitespace-normal text-xs">{`Open when you're ${label}`}</span>
             </Button>
           ))}
            <Button
@@ -100,10 +100,10 @@ export default function Home() {
               onClick={handleGetRandomReason}
               disabled={isLoading}
               variant="outline"
-              className="flex flex-col h-24 w-24 capitalize"
+              className="flex h-28 w-28 flex-col items-center justify-center p-2 text-center"
             >
-              <Gift className="h-8 w-8 mb-2" />
-              Just Because
+              <Gift className="mb-2 h-8 w-8" />
+              <span className="whitespace-normal text-xs">Just Because</span>
             </Button>
         </div>
 
