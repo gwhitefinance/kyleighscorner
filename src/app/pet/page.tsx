@@ -14,35 +14,47 @@ function CatIcon(props: React.SVGProps<SVGSVGElement>) {
             width="250"
             height="250"
         >
-            <g>
-                {/* Body */}
-                <path d="M 50,150 C 20,100 20,80 70,80 C 120,80 120,100 150,150 L 50,150 Z" fill="#F4A261" />
-                {/* Head */}
-                <circle cx="100" cy="60" r="40" fill="#F4A261" />
-                {/* Ears */}
-                <path d="M 70,30 L 80,10 L 90,30 Z" fill="#E76F51" />
-                <path d="M 110,30 L 120,10 L 130,30 Z" fill="#E76F51" />
-                {/* Eyes */}
-                <circle cx="90" cy="60" r="5" fill="black" />
-                <circle cx="110" cy="60" r="5" fill="black" />
-                {/* Nose */}
-                <path d="M 98,70 L 102,70 L 100,73 Z" fill="#264653" />
-                {/* Whiskers */}
-                <path d="M 70,65 L 85,68" stroke="black" strokeWidth="1" fill="none" />
-                <path d="M 70,70 L 85,70" stroke="black" strokeWidth="1" fill="none" />
-                <path d="M 70,75 L 85,72" stroke="black" strokeWidth="1" fill="none" />
-                <path d="M 130,65 L 115,68" stroke="black" strokeWidth="1" fill="none" />
-                <path d="M 130,70 L 115,70" stroke="black" strokeWidth="1" fill="none" />
-                <path d="M 130,75 L 115,72" stroke="black" strokeWidth="1" fill="none" />
-                {/* Tail */}
-                <path d="M 150,120 C 170,100 170,60 150,80" stroke="#E76F51" strokeWidth="10" fill="none" strokeLinecap="round" />
-                 {/* Paws */}
-                <circle cx="75" cy="145" r="10" fill="#E76F51" />
-                <circle cx="125" cy="145" r="10" fill="#E76F51" />
-            </g>
+          <g>
+            {/* Body */}
+            <path d="M 50,180 C 50,120 150,120 150,180 Z" fill="#F4A261" />
+            <path d="M 70,180 C 70,150 130,150 130,180 Z" fill="#FFFFFF" />
+
+            {/* Head */}
+            <path d="M 70,70 C 50,110 150,110 130,70 C 130,40 70,40 70,70 Z" fill="#F4A261" />
+            
+            {/* Ears */}
+            <path d="M 65,55 C 55,35 85,45 75,65" fill="#F4A261" />
+            <path d="M 135,55 C 145,35 115,45 125,65" fill="#F4A261" />
+            <path d="M 70,55 C 65,45 80,50 75,60" fill="#E76F51" />
+            <path d="M 130,55 C 135,45 120,50 125,60" fill="#E76F51" />
+
+            {/* Eyes */}
+            <circle cx="85" cy="80" r="10" fill="white" />
+            <circle cx="115" cy="80" r="10" fill="white" />
+            <circle cx="88" cy="80" r="4" fill="black" />
+            <circle cx="112" cy="80" r="4" fill="black" />
+
+            {/* Nose and mouth */}
+            <path d="M 98,90 L 102,90 L 100,94 Z" fill="#E76F51" />
+            <path d="M 90,98 C 95,102 105,102 110,98" stroke="black" strokeWidth="1" fill="none" />
+            
+            {/* Whiskers */}
+            <path d="M 60,80 L 75,85" stroke="black" strokeWidth="1" fill="none" />
+            <path d="M 60,90 L 75,90" stroke="black" strokeWidth="1" fill="none" />
+            <path d="M 140,80 L 125,85" stroke="black" strokeWidth="1" fill="none" />
+            <path d="M 140,90 L 125,90" stroke="black" strokeWidth="1" fill="none" />
+
+            {/* Paws */}
+            <circle cx="65" cy="170" r="12" fill="#F4A261" />
+            <circle cx="135" cy="170" r="12" fill="#F4A261" />
+
+             {/* Tail */}
+            <path d="M 145,150 C 180,120 180,80 150,100" stroke="#E76F51" strokeWidth="10" fill="none" strokeLinecap="round" />
+          </g>
         </svg>
     )
 }
+
 
 export default function PetPage() {
     return (
