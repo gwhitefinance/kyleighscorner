@@ -32,9 +32,10 @@ export const categorizedNotes = {
   },
   "missing me": {
     notes: [
-      "I'm missing you like crazy too. Counting every second until I can see your beautiful face again.",
-      "Just close your eyes and imagine I'm right there with you, holding your hand. I'm always with you in spirit.",
-      "Distance means so little when someone means so much. And you, my dear, mean everything to me. I miss you more than words can express.",
+      "I miss you so much and i cant wait to see you again and continue to make memories together",
+      "I miss you more then you will ever know and god i cant wait for the day we can wake up and spend each day together you mean so much to me",
+      "Heyyyyyy shortayyy i miss yo hoe bag ass and i love you so much",
+      "I miss you beyond belief and if im mean thats not the real me its my evil twin brother"
     ],
   },
 };
