@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { PlusCircle, Trash2, Heart, GraduationCap, Home, Ring } from "lucide-react";
+import { PlusCircle, Trash2, Heart, GraduationCap, Home, HeartHandshake } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 type Milestone = {
@@ -21,7 +21,7 @@ const initialMilestones: Milestone[] = [
     { id: 1, icon: Heart, date: "June 10, 2024", title: "The Day We Met", description: "Our story began.", completed: true },
     { id: 2, icon: GraduationCap, date: "Future", title: "Go to UF Together", description: "Sharing our academic journey at the University of Florida.", completed: false },
     { id: 3, icon: Home, date: "Approx. Mid-2025", title: "Move In Together", description: "Starting our life under one roof.", completed: false },
-    { id: 4, icon: Ring, date: "Future", title: "Get Married", description: "Tying the knot and starting our forever.", completed: false },
+    { id: 4, icon: HeartHandshake, date: "Future", title: "Get Married", description: "Tying the knot and starting our forever.", completed: false },
     { id: 5, icon: Heart, date: "June 10, 2025", title: "First Anniversary", description: "Celebrating one year of love and laughter.", completed: false },
 ]
 
