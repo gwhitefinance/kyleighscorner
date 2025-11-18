@@ -7,7 +7,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { categorizedNotes, type NoteCategory, type Note, reasonsToLove } from "@/lib/notes";
 import { Countdown } from "@/components/Countdown";
-import { getRandomReason } from "./actions";
 
 export default function Home() {
   const [note, setNote] = useState<Note | null>(null);
@@ -16,6 +15,7 @@ export default function Home() {
   const [isReasonPending, startReasonTransition] = useTransition();
   const [selectedCategory, setSelectedCategory] = useState<NoteCategory | string | null>(null);
   const [noteIndexes, setNoteIndexes] = useState<Record<string, number>>({});
+  const [reasonIndex, setReasonIndex] = useState(0);
   const { toast } = useToast();
 
   const nextVisitDate = "2024-12-25T00:00:00";
@@ -62,10 +62,11 @@ export default function Home() {
     setNote(null);
     setReason(null);
     setSelectedCategory("just-because");
-    startReasonTransition(async () => {
-      try {
-        const result = await getRandomReason();
-        setReason(result);
+    startReasonTransition(() => {
+       try {
+        const selectedReason = reasonsToLove[reasonIndex];
+        setReason(selectedReason);
+        setReasonIndex(prev => (prev + 1) % reasonsToLove.length);
       } catch (error) {
         console.error(error);
         toast({

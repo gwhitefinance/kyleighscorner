@@ -3,7 +3,8 @@
 import { reasonsToLove } from "@/lib/notes";
 
 function getRandomItem<T>(arr: T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
+  const randomIndex = Math.floor(Math.random() * arr.length);
+  return arr[randomIndex];
 }
 
 export async function getRandomReason(): Promise<string> {
