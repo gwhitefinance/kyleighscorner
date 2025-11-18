@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { categorizedNotes, type NoteCategory, type Note, reasonsToLove } from "@/lib/notes";
 import { Countdown } from "@/components/Countdown";
+import Image from "next/image";
 
 export default function Home() {
   const [note, setNote] = useState<Note | null>(null);
@@ -147,7 +148,16 @@ export default function Home() {
         </div>
       </main>
       <footer className="absolute bottom-4 text-sm text-muted-foreground">
-        Made with ❤️ for the one and only.
+        <div className="flex flex-col items-center gap-2">
+            <Image 
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtJdrlQKo8W5ulJusEb-wZTiXbt3LWi7IZMQ&s"
+                alt="A special picture for Kyleigh"
+                width={80}
+                height={80}
+                className="rounded-full"
+            />
+            <p>from Grady</p>
+        </div>
       </footer>
     </div>
   );
