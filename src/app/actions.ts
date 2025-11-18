@@ -17,14 +17,13 @@ export async function getReassuringNoteForCategory(
     const categoryData = categorizedNotes[input.category];
     const fallbackNote: Note = {
       text: "I love you!",
-      imageUrl: "https://picsum.photos/seed/love/600/400"
     };
 
     if (!categoryData || categoryData.notes.length === 0) {
         return fallbackNote;
     }
 
-    const { notes, imageUrl } = categoryData;
+    const { notes } = categoryData;
     
     try {
         const result = await generateReassuringNote({ notes });
@@ -32,13 +31,13 @@ export async function getReassuringNoteForCategory(
             ? result.selectedNote
             : getRandomItem(notes);
         
-        return { text: selectedNoteText, imageUrl };
+        return { text: selectedNoteText };
 
     } catch (error) {
         console.error("Error generating reassuring note for category:", error);
         // Fallback on error
         const randomNoteText = getRandomItem(notes);
-        return { text: randomNoteText, imageUrl };
+        return { text: randomNoteText };
     }
 }
 

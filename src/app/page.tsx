@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Image from "next/image";
 import { Heart, Loader2, BookHeart, Frown, BrainCircuit, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -116,18 +115,6 @@ export default function Home() {
           {note && !isPending && (
             <Card className="animate-in fade-in-50 duration-700">
               <CardContent className="p-6">
-                {note.imageUrl && (
-                   <div className="mb-4">
-                     <Image
-                       src={note.imageUrl}
-                       alt="A special moment"
-                       width={600}
-                       height={400}
-                       className="rounded-lg object-cover"
-                       data-ai-hint="couple relationship"
-                     />
-                   </div>
-                 )}
                 <p className="font-body text-xl italic text-foreground">
                   "{note.text}"
                 </p>
