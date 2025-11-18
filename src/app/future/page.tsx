@@ -20,13 +20,17 @@ type Milestone = {
 const initialMilestones: Milestone[] = [
     { id: 1, icon: Heart, date: "June 10, 2024", title: "The Day We Met", description: "Our story began.", completed: true },
     { id: 2, icon: GraduationCap, date: "Future", title: "Go to UF Together", description: "Sharing our academic journey at the University of Florida.", completed: false },
-    { id: 3, icon: Home, date: "Approx. Mid-2025", title: "Move In Together", description: "Starting our life under one roof.", completed: false },
+    { id: 3, icon: Home, date: "Approx. Mid-2025", title: "Move In Together", description: "Starting our life under one roof in Gainesville.", completed: false },
     { id: 4, icon: HeartHandshake, date: "Future", title: "Get Married", description: "Tying the knot and starting our forever.", completed: false },
     { id: 5, icon: Heart, date: "June 10, 2025", title: "First Anniversary", description: "Celebrating one year of love and laughter.", completed: false },
 ]
 
 export default function FuturePage() {
-    const [milestones, setMilestones] = useState<Milestone[]>(initialMilestones);
+    const [milestones, setMilestones] = useState<Milestone[]>(initialMilestones.sort((a, b) => {
+        if (a.date === "Future") return 1;
+        if (b.date === "Future") return -1;
+        return new Date(a.date).getTime() - new Date(b.date).getTime()
+    }));
     const [newMilestone, setNewMilestone] = useState("");
     const [newMilestoneDate, setNewMilestoneDate] = useState("");
 
@@ -40,7 +44,11 @@ export default function FuturePage() {
             description: "",
             completed: false,
         };
-        setMilestones([...milestones, newMilestoneObject].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()));
+        setMilestones([...milestones, newMilestoneObject].sort((a, b) => {
+            if (a.date === "Future") return 1;
+            if (b.date === "Future") return -1;
+            return new Date(a.date).getTime() - new Date(b.date).getTime()
+        }));
         setNewMilestone("");
         setNewMilestoneDate("");
     };
