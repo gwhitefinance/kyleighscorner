@@ -4,9 +4,8 @@ import { useState, useTransition } from "react";
 import { Heart, Loader2, BookHeart, Frown, BrainCircuit, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getReassuringNoteForCategory } from "./actions";
 import { useToast } from "@/hooks/use-toast";
-import type { NoteCategory, Note } from "@/lib/notes";
+import { categorizedNotes, type NoteCategory, type Note, reasonsToLove } from "@/lib/notes";
 import { Countdown } from "@/components/Countdown";
 import { getRandomReason } from "./actions";
 
@@ -16,6 +15,7 @@ export default function Home() {
   const [isPending, startTransition] = useTransition();
   const [isReasonPending, startReasonTransition] = useTransition();
   const [selectedCategory, setSelectedCategory] = useState<NoteCategory | string | null>(null);
+  const [noteIndexes, setNoteIndexes] = useState<Record<string, number>>({});
   const { toast } = useToast();
 
   const nextVisitDate = "2024-12-25T00:00:00";
@@ -31,10 +31,22 @@ export default function Home() {
     setNote(null);
     setReason(null);
     setSelectedCategory(category);
-    startTransition(async () => {
+    startTransition(() => {
       try {
-        const result = await getReassuringNoteForCategory({ category });
-        setNote(result);
+        const categoryNotes = categorizedNotes[category].notes;
+        if (!categoryNotes || categoryNotes.length === 0) {
+          setNote({ text: "I love you!" });
+          return;
+        }
+
+        const currentIndex = noteIndexes[category] || 0;
+        const selectedNote = categoryNotes[currentIndex];
+        setNote({ text: selectedNote });
+
+        // Update index for next time, and loop back if at the end
+        const nextIndex = (currentIndex + 1) % categoryNotes.length;
+        setNoteIndexes(prev => ({ ...prev, [category]: nextIndex }));
+
       } catch (error) {
         console.error(error);
         toast({
