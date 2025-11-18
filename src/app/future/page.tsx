@@ -1,93 +1,139 @@
 "use client"
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { PlusCircle, Trash2 } from "lucide-react";
+import { PlusCircle, Trash2, Heart, GraduationCap, Home, Ring } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
-type Goal = {
+type Milestone = {
     id: number;
-    text: string;
+    icon: React.ElementType;
+    date: string;
+    title: string;
+    description: string;
     completed: boolean;
 };
 
-const initialGoals: Goal[] = [
-    { id: 1, text: "Move in together", completed: false },
-    { id: 2, text: "Get married", completed: false },
-    { id: 3, text: "Travel to Japan", completed: false },
-    { id: 4, text: "Have our first child", completed: false },
+const initialMilestones: Milestone[] = [
+    { id: 1, icon: Heart, date: "June 10, 2024", title: "The Day We Met", description: "Our story began.", completed: true },
+    { id: 2, icon: GraduationCap, date: "Future", title: "Go to UF Together", description: "Sharing our academic journey at the University of Florida.", completed: false },
+    { id: 3, icon: Home, date: "Approx. Mid-2025", title: "Move In Together", description: "Starting our life under one roof.", completed: false },
+    { id: 4, icon: Ring, date: "Future", title: "Get Married", description: "Tying the knot and starting our forever.", completed: false },
+    { id: 5, icon: Heart, date: "June 10, 2025", title: "First Anniversary", description: "Celebrating one year of love and laughter.", completed: false },
 ]
 
 export default function FuturePage() {
-    const [goals, setGoals] = useState<Goal[]>(initialGoals);
-    const [newGoal, setNewGoal] = useState("");
+    const [milestones, setMilestones] = useState<Milestone[]>(initialMilestones);
+    const [newMilestone, setNewMilestone] = useState("");
+    const [newMilestoneDate, setNewMilestoneDate] = useState("");
 
-    const handleAddGoal = () => {
-        if (newGoal.trim() === "") return;
-        const newGoalObject: Goal = {
+    const handleAddMilestone = () => {
+        if (newMilestone.trim() === "") return;
+        const newMilestoneObject: Milestone = {
             id: Date.now(),
-            text: newGoal.trim(),
+            icon: PlusCircle,
+            date: newMilestoneDate || "Future",
+            title: newMilestone.trim(),
+            description: "",
             completed: false,
         };
-        setGoals([...goals, newGoalObject]);
-        setNewGoal("");
+        setMilestones([...milestones, newMilestoneObject].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()));
+        setNewMilestone("");
+        setNewMilestoneDate("");
     };
 
-    const handleToggleGoal = (id: number) => {
-        setGoals(goals.map(goal =>
-            goal.id === id ? { ...goal, completed: !goal.completed } : goal
+    const handleToggleMilestone = (id: number) => {
+        setMilestones(milestones.map(milestone =>
+            milestone.id === id ? { ...milestone, completed: !milestone.completed } : milestone
         ));
     };
 
-    const handleDeleteGoal = (id: number) => {
-        setGoals(goals.filter(goal => goal.id !== id));
+    const handleDeleteMilestone = (id: number) => {
+        setMilestones(milestones.filter(milestone => milestone.id !== id));
     };
 
     return (
-        <div className="p-4 md:p-8">
-            <h1 className="font-headline text-4xl font-bold text-foreground mb-8">Our Future Timeline</h1>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Our Dreams & Goals</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex gap-2 mb-6">
-                        <Input 
-                            value={newGoal}
-                            onChange={(e) => setNewGoal(e.target.value)}
-                            placeholder="Add a new goal..."
-                            onKeyDown={(e) => e.key === 'Enter' && handleAddGoal()}
-                        />
-                        <Button onClick={handleAddGoal}>
-                            <PlusCircle className="mr-2 h-4 w-4" />
-                            Add
-                        </Button>
-                    </div>
+        <div className="p-4 md:p-8 bg-background text-foreground">
+            <div className="text-center mb-12">
+                <h1 className="font-headline text-5xl font-bold text-foreground mb-2">Our Future Timeline</h1>
+                <p className="text-lg text-muted-foreground">A journey of our love, one milestone at a time.</p>
+            </div>
+            
+            <div className="max-w-4xl mx-auto">
+                <Card className="mb-8">
+                    <CardHeader>
+                        <CardTitle>Add a New Milestone</CardTitle>
+                        <CardDescription>Add a new dream or goal to our timeline.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex flex-col sm:flex-row gap-2">
+                            <Input 
+                                value={newMilestone}
+                                onChange={(e) => setNewMilestone(e.target.value)}
+                                placeholder="e.g., Our first vacation"
+                                className="flex-grow"
+                            />
+                            <Input 
+                                value={newMilestoneDate}
+                                onChange={(e) => setNewMilestoneDate(e.target.value)}
+                                placeholder="e.g., August 2025"
+                                className="sm:w-48"
+                            />
+                            <Button onClick={handleAddMilestone} className="w-full sm:w-auto">
+                                <PlusCircle className="mr-2 h-4 w-4" />
+                                Add Milestone
+                            </Button>
+                        </div>
+                    </CardContent>
+                </Card>
 
-                    <div className="space-y-4">
-                        {goals.map(goal => (
-                            <div key={goal.id} className="flex items-center gap-4 p-4 bg-secondary rounded-lg">
-                                <Checkbox 
-                                    id={`goal-${goal.id}`}
-                                    checked={goal.completed}
-                                    onCheckedChange={() => handleToggleGoal(goal.id)}
-                                />
-                                <label 
-                                    htmlFor={`goal-${goal.id}`}
-                                    className={`flex-1 text-lg ${goal.completed ? 'line-through text-muted-foreground' : 'text-foreground'}`}
-                                >
-                                    {goal.text}
-                                </label>
-                                <Button variant="ghost" size="icon" onClick={() => handleDeleteGoal(goal.id)}>
-                                    <Trash2 className="h-4 w-4 text-muted-foreground" />
-                                </Button>
+                <div className="relative pl-8">
+                    {/* Vertical line */}
+                    <div className="absolute left-12 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2"></div>
+                    
+                    <div className="space-y-12">
+                        {milestones.map(milestone => (
+                            <div key={milestone.id} className="relative flex items-start gap-8">
+                                {/* Icon and Dot */}
+                                <div className="z-10 flex flex-col items-center">
+                                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-primary-foreground mb-2">
+                                        <milestone.icon className="h-5 w-5"/>
+                                    </div>
+                                    <div className={`h-4 w-4 rounded-full border-2 ${milestone.completed ? 'bg-primary border-primary' : 'bg-background border-border'}`}></div>
+                                </div>
+                                
+                                <div className="flex-1 mt-1">
+                                    <div className="flex items-center justify-between">
+                                        <Badge variant={milestone.completed ? "default" : "secondary"}>{milestone.date}</Badge>
+                                        <div className="flex items-center gap-2">
+                                            <Checkbox 
+                                                id={`milestone-${milestone.id}`}
+                                                checked={milestone.completed}
+                                                onCheckedChange={() => handleToggleMilestone(milestone.id)}
+                                                aria-label={`Mark ${milestone.title} as completed`}
+                                            />
+                                            <Button variant="ghost" size="icon" onClick={() => handleDeleteMilestone(milestone.id)} aria-label={`Delete ${milestone.title}`}>
+                                                <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
+                                            </Button>
+                                        </div>
+                                    </div>
+                                    <h3 className={`font-headline text-2xl font-bold mt-2 ${milestone.completed ? 'text-muted-foreground line-through' : 'text-foreground'}`}>
+                                        {milestone.title}
+                                    </h3>
+                                    {milestone.description && (
+                                        <p className={`mt-1 text-muted-foreground ${milestone.completed ? 'line-through' : ''}`}>
+                                            {milestone.description}
+                                        </p>
+                                    )}
+                                </div>
                             </div>
                         ))}
                     </div>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
         </div>
     )
 }
