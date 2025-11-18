@@ -1,9 +1,8 @@
 export const reasonsToLove = [
-  "I love the way your eyes sparkle when you laugh.",
-  "I love that you're the smartest person I know.",
-  "I love how you care so deeply for the people around you.",
-  "I love that I can be my complete self with you.",
-  "I love your ambition and how you go after what you want."
+  "I love how your a genius you are so incredibly smart",
+  "I love how funny you are and i love your laugh you always have a way to make me smile",
+  "I love how easy you are to talk to each conversation with you makes me happy",
+  "I love how much you care about everyone around you"
 ];
 
 
