@@ -152,8 +152,8 @@ export default function Home() {
             <Image 
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtJdrlQKo8W5ulJusEb-wZTiXbt3LWi7IZMQ&s"
                 alt="A special picture for Kyleigh"
-                width={80}
-                height={80}
+                width={120}
+                height={120}
                 className="rounded-full"
             />
             <p>from Grady</p>
