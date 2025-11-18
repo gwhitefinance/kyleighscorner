@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Sidebar, SidebarContent, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { Calendar, Heart, Home, PawPrint, ShoppingCart, Coins } from 'lucide-react';
+import { GanttChart, Heart, Home } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: "Kyleigh's Corner",
@@ -45,33 +45,9 @@ export default function RootLayout({
                         </SidebarMenuItem>
                         <SidebarMenuItem>
                             <SidebarMenuButton asChild>
-                                <Link href="/calendar">
-                                    <Calendar />
-                                    Calendar
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton asChild>
-                                <Link href="/pet">
-                                    <PawPrint />
-                                    Our Pet
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton asChild>
-                                <Link href="/shop">
-                                    <ShoppingCart />
-                                    Shop
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                        <SidebarMenuItem>
-                            <SidebarMenuButton asChild>
-                                <Link href="/coins">
-                                    <Coins />
-                                    Coins
+                                <Link href="/future">
+                                    <GanttChart />
+                                    Our Future
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>
